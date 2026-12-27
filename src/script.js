@@ -12,6 +12,11 @@ let velocityY = 0;
 const gravity = 0.6;
 const jumpStrength = -10;
 
+let cameraX = 0;
+const zoneWidth = 1600;
+const backgrounds = ["red", "green", "blue"];
+const levelWidth = zoneWidth * backgrounds.length;
+
 let keysHeld = {
     'ArrowRight': false,
     'ArrowLeft': false,
@@ -26,8 +31,10 @@ function update() {
     }
 
     characterX = Math.max(0, characterX);
-    characterX = Math.min(characterX, (canvasWidth - characterSize));
-
+    characterX = Math.min(characterX, (levelWidth - characterSize));
+    cameraX = characterX - canvasWidth / 2;
+    cameraX = Math.max(0, cameraX);
+    cameraX = Math.min(cameraX, (levelWidth - canvasWidth));
 
     if (keysHeld['ArrowUp'] && characterY === groundY) {
         velocityY = jumpStrength;
@@ -44,7 +51,7 @@ function update() {
 
 function draw() {
     ctx.fillStyle = 'blue';
-    ctx.fillRect(characterX, characterY, characterSize, characterSize);
+    ctx.fillRect(characterX - cameraX, characterY, characterSize, characterSize);
 }
 
 function gameLoop() {

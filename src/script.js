@@ -4,19 +4,41 @@ const ctx = canvas.getContext('2d');
 const canvasWidth = canvas.width;
 const canvasHeight = canvas.height;
 let characterX = 0;
-let characterY = canvasHeight - 50;
-let characterSize = 40;
-let walkSpeed = 5;
+const characterSize = 40;
+const walkSpeed = 5;
+const groundY = canvasHeight - characterSize;
+let characterY = groundY;
+let velocityY = 0;
+const gravity = 0.6;
+const jumpStrength = -10;
+
 let keysHeld = {
     'ArrowRight': false,
-    'ArrowLeft': false
+    'ArrowLeft': false,
+    'ArrowUp': false
 };
 
 function update() {
-    if (keysHeld['ArrowRight'] && characterX + characterSize < canvasWidth) {
+    if (keysHeld['ArrowRight']) {
         characterX += walkSpeed;
-    } else if (keysHeld['ArrowLeft'] && characterX > 0) {
+    } else if (keysHeld['ArrowLeft']) {
         characterX -= walkSpeed;
+    }
+
+    characterX = Math.max(0, characterX);
+    characterX = Math.min(characterX, (canvasWidth - characterSize));
+
+
+    if (keysHeld['ArrowUp'] && characterY === groundY) {
+        velocityY = jumpStrength;
+    }
+
+    velocityY += gravity;
+    characterY += velocityY;
+
+    if (characterY >= groundY) {
+        characterY = groundY;
+        velocityY = 0;
     }
 }
 
@@ -33,13 +55,14 @@ function gameLoop() {
 }
 
 document.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    if (event.key in keysHeld) {
+        event.preventDefault();
         keysHeld[event.key] = true;
     }
 });
 
 document.addEventListener('keyup', (event) => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    if (event.key in keysHeld) {
         keysHeld[event.key] = false;
     }
 });

@@ -15,8 +15,8 @@ Open `index.html` in a browser. No build step or dependencies.
 ## Roadmap
 
 - [x] Character that moves left and right
-- [ ] Clamp position to the canvas edges
-- [ ] Jumping and gravity
+- [x] Clamp position to the canvas edges
+- [x] Jumping and gravity
 - [ ] Obstacles and collisions
 - [ ] Score and restart
 

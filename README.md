@@ -17,7 +17,7 @@ Open `index.html` in a browser. No build step or dependencies.
 - [x] Character that moves left and right
 - [x] Clamp position to the canvas edges
 - [x] Jumping and gravity
-- [ ] Obstacles and collisions
+- [ ] Camera and background
 - [ ] Score and restart
 
 ## License

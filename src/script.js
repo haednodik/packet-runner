@@ -141,4 +141,15 @@ document.addEventListener('keyup', (event) => {
     }
 });
 
+for (const button of document.querySelectorAll('#controls button')) {
+    const key = button.dataset.key;
+    const press = () => { keysHeld[key] = true; };
+    const release = () => { keysHeld[key] = false; };
+
+    button.addEventListener('pointerdown', press);
+    button.addEventListener('pointerup', release);
+    button.addEventListener('pointercancel', release);
+    button.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
 gameLoop();

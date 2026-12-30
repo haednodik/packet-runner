@@ -1,5 +1,5 @@
 import {
-    characterSize, walkSpeed, gravity, jumpStrength, groundY
+    canvasWidth, characterSize, walkSpeed, gravity, jumpStrength, groundY
 } from './config.js';
 
 export const player = {
@@ -8,16 +8,14 @@ export const player = {
     velocityY: 0
 };
 
-export function updatePlayer(keysHeld, levelWidth) {
-    // Walking
+export function updatePlayer(keysHeld) {
     if (keysHeld.ArrowRight) {
         player.x += walkSpeed;
     } else if (keysHeld.ArrowLeft) {
         player.x -= walkSpeed;
     }
-    player.x = Math.max(0, Math.min(player.x, levelWidth - characterSize));
+    player.x = Math.max(0, Math.min(player.x, canvasWidth - characterSize));
 
-    // Jumping
     if (keysHeld.ArrowUp && player.y === groundY) {
         player.velocityY = jumpStrength;
     }
@@ -30,7 +28,7 @@ export function updatePlayer(keysHeld, levelWidth) {
     }
 }
 
-export function drawPlayer(ctx, cameraX) {
+export function drawPlayer(ctx) {
     ctx.fillStyle = 'white';
-    ctx.fillRect(player.x - cameraX, player.y, characterSize, characterSize);
+    ctx.fillRect(player.x, player.y, characterSize, characterSize);
 }

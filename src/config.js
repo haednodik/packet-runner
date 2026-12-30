@@ -4,7 +4,7 @@ export const canvasHeight = 600;
 
 // Character
 export const characterSize = 40;
-export const walkSpeed = 5;
+export const walkSpeed = 1;
 
 // Physics
 export const gravity = 0.6;
@@ -12,4 +12,3 @@ export const jumpStrength = -10;
 
 // World
 export const groundY = canvasHeight - characterSize;
-export const zoneWidth = 1600;

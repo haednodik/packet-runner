@@ -1,4 +1,4 @@
-import { canvasWidth, canvasHeight, zoneWidth } from './config.js';
+import { canvasWidth, canvasHeight } from './config.js';
 
 function makeStars(count) {
     const stars = [];
@@ -13,15 +13,17 @@ function makeStars(count) {
 }
 
 const backgrounds = [
+    // dawn
+    { sky: '#f4a88a', orb: { type: 'sun', color: '#ffe08a', x: 150, y: 420, radius: 60 } },
+    // day
     { sky: '#4a90d9', orb: { type: 'sun', color: 'yellow', x: 650, y: 100, radius: 50 } },
+    // sunset
     { sky: '#d9684a', orb: { type: 'sun', color: 'orange', x: 650, y: 420, radius: 70 } },
+    // night
     { sky: '#14213d', stars: makeStars(100), orb: { type: 'moon', color: '#e8e8e8', x: 650, y: 100, radius: 40 } },
-    { sky: '#4a90d9', orb: { type: 'sun', color: 'yellow', x: 650, y: 100, radius: 50 } },
-    { sky: '#d9684a', orb: { type: 'sun', color: 'orange', x: 650, y: 420, radius: 70 } },
-    { sky: '#14213d', stars: makeStars(100), orb: { type: 'moon', color: '#e8e8e8', x: 650, y: 100, radius: 40 } }
+    // late night
+    { sky: '#070b1a', stars: makeStars(180), orb: { type: 'moon', color: '#e8e8e8', x: 150, y: 140, radius: 40 } }
 ];
-
-export const levelWidth = zoneWidth * backgrounds.length;
 
 function drawCircle(ctx, x, y, radius, color) {
     ctx.fillStyle = color;
@@ -49,11 +51,11 @@ function drawZone(ctx, zone) {
     }
 }
 
-export function drawBackground(ctx, cameraX) {
-    const position = cameraX / zoneWidth;
+export function drawBackground(ctx, progress) {
+    const position = progress * (backgrounds.length - 1);
     const current = Math.floor(position);
     const next = Math.min(current + 1, backgrounds.length - 1);
-    const fade = Math.max(0, position - current - 0.75) / 0.25;
+    const fade = position - current;
 
     drawZone(ctx, backgrounds[current]);
     ctx.globalAlpha = fade;
